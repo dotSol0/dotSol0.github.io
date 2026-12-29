@@ -269,6 +269,7 @@ ul {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card-surface);
+  backdrop-filter: blur(8px);
   box-shadow: 0 24px 52px 0 var(--shadow);
   transform: rotate(-2deg);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -296,6 +297,11 @@ ul {
   flex-direction: column;
   gap: 7px;
   min-width: 0;
+}
+
+.featured__label {
+  font-size: 13px;
+  color: var(--text);
 }
 
 .featured__title {

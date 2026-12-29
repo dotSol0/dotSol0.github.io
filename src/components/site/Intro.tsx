@@ -38,7 +38,7 @@ export function FeaturedCard({
       <Artwork src={item.image} alt={item.title} className="featured__art" />
       <span className="featured__caption">
         <span className="featured__identity">
-          {label && <span className="annotation annotation--as-typed">{label}</span>}
+          {label && <span className="annotation annotation--as-typed featured__label">{label}</span>}
           <span className="featured__title">{item.title}</span>
         </span>
         <ArrowUpRight size="lg" />
@@ -54,7 +54,6 @@ export function AboutBox({ text }: { text: string }) {
     .filter(Boolean);
   return (
     <section className="about" aria-label="About me">
-      <p className="annotation annotation--as-typed about__label">Hello!</p>
       {paragraphs.map((p, i) => (
         <p key={i} className="about__text">
           {p}
