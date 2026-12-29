@@ -155,9 +155,31 @@ ul {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 88px;
-  min-height: 920px;
+  gap: 72px;
+  min-height: 800px;
   padding-top: 38px;
+  /* Keeps the scroll marker clear of the content. */
+  padding-bottom: 96px;
+}
+
+/* Name and introduction on the left, the featured card on the right. */
+.intro__body {
+  --card-width: clamp(340px, 36cqi, 520px);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.intro__lead {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
 .intro__name {
@@ -177,6 +199,8 @@ ul {
   font-weight: 400;
   font-size: calc(min(218px, 15.14cqi) * var(--display-scale));
   line-height: 0.94;
+  /* Offsets the blank space before the first letter, so it meets the left margin. */
+  margin-left: -0.045em;
   overflow-wrap: anywhere;
 }
 
@@ -185,25 +209,16 @@ ul {
   gap: 32px;
 }
 
-/* A short self-introduction, sitting just above the featured card. */
-.stage-wrap {
-  position: relative;
-}
-
-/* On desktop it floats in the open space above the card, so the card keeps its place. */
+/* A short self-introduction, below the name. */
 .about {
-  position: absolute;
-  z-index: 1;
-  right: 64px;
-  bottom: calc(100% + 8px);
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 450px;
   padding: 20px 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card-surface);
+  backdrop-filter: blur(8px);
   box-shadow: 0 16px 40px 0 var(--shadow);
 }
 
@@ -212,64 +227,60 @@ ul {
   line-height: 1.6;
 }
 
-/* The featured project, on a receding sheet. */
-.stage {
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  height: 360px;
-  padding-right: 46px;
-}
-
+/* Runs from the edge of the page to behind the featured card. */
 .stage__foreground {
   position: absolute;
-  left: -64px;
-  top: 40px;
-  width: 820px;
-  height: 300px;
+  left: calc(50% - 50cqi);
+  /* Low enough to stay clear of the name and the lines under it. */
+  bottom: -90px;
+  width: calc(50% + 50cqi - var(--card-width) / 2);
+  height: 260px;
   pointer-events: none;
 }
 
 .stage__foreground img {
   display: block;
-  width: 820px;
-  height: 300px;
+  width: 100%;
+  height: 100%;
+}
+
+/* The featured project, on a receding sheet. */
+.stage {
+  position: relative;
+  flex: none;
+  width: var(--card-width);
+  /* A tilted card reaches past its box; this brings its corners back to the margin. */
+  padding: 0 8px 8px 0;
 }
 
 .stage__sheet {
   position: absolute;
-  top: 36px;
-  right: 39px;
-  width: 430px;
-  height: 330px;
+  inset: 14px 22px -4px -8px;
   border: 1px solid var(--border);
   background: var(--sheet-surface);
-  transform: rotate(3deg);
+  transform: rotate(2deg);
 }
 
 .featured {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 450px;
-  margin-top: 19px;
-  margin-right: 18px;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card-surface);
   box-shadow: 0 24px 52px 0 var(--shadow);
-  transform: rotate(-5deg);
+  transform: rotate(-2deg);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .featured:hover {
-  transform: rotate(-4deg) translateY(-6px);
+  transform: rotate(-1deg) translateY(-6px);
 }
 
 .featured__art {
-  height: 328px;
+  height: auto;
+  aspect-ratio: 450 / 328;
 }
 
 .featured__caption {
@@ -855,17 +866,6 @@ ul {
 
 /* ---------- Mobile (the 390 frame) ---------- */
 
-/* Too narrow to float beside the name: the intro sits in the flow, above the card. */
-@container site (max-width: 1200px) {
-  .about {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: min(450px, 100%);
-    margin: 0 64px 24px auto;
-  }
-}
-
 @container site (max-width: 900px) {
   .site__canvas {
     background-image:
@@ -888,8 +888,18 @@ ul {
 
   .intro {
     gap: 66px;
-    min-height: 840px;
+    min-height: 0;
     padding-top: 28px;
+  }
+
+  .intro__body {
+    --card-width: min(400px, 100%);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intro__lead {
+    max-width: none;
   }
 
   .intro__name {
@@ -910,8 +920,6 @@ ul {
   }
 
   .about {
-    width: auto;
-    margin: 0 0 24px;
     padding: 16px 18px;
   }
 
@@ -920,36 +928,11 @@ ul {
   }
 
   .stage {
-    height: 335px;
-    padding-top: 12px;
-    padding-right: 0;
+    align-self: flex-end;
   }
 
   .stage__foreground {
     display: none;
-  }
-
-  .stage__sheet {
-    left: 11px;
-    right: auto;
-    top: 33px;
-    width: min(309px, calc(100% - 33px));
-    height: 286px;
-  }
-
-  .featured {
-    width: min(326px, calc(100% - 16px));
-    margin-top: 8px;
-    margin-right: 8px;
-    transform: rotate(-3deg);
-  }
-
-  .featured:hover {
-    transform: rotate(-2deg) translateY(-4px);
-  }
-
-  .featured__art {
-    height: 220px;
   }
 
   .featured__title {

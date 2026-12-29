@@ -917,6 +917,7 @@ select.input {
 }
 
 .preview-stage__featured .featured {
+  width: min(450px, 100%);
   margin: 20px 0 0 24px;
 }
 

@@ -138,7 +138,7 @@ export const siteSchema = z.object({
   fullName: z.string().max(80),
   identity: z.array(z.string().max(60)).max(6),
   scrollHint: z.string().max(40),
-  /** A short self-introduction shown above the featured card. Blank lines split paragraphs; empty hides it. */
+  /** A short self-introduction shown below the name. Blank lines split paragraphs; empty hides it. */
   about: z.string().max(1500).default(""),
   featured: z.object({
     /** "sectionId/itemId", or empty for no featured card. */

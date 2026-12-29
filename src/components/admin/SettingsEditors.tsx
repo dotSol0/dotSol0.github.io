@@ -35,7 +35,7 @@ export function SiteEditor({ doc, onChange }: { doc: Content; onChange: (patch: 
             value={site.about}
             onChange={(about) => onChange({ about })}
             rows={6}
-            hint="Shown in a box above the featured card. Leave a blank line between paragraphs; leave empty to hide."
+            hint="Shown in a box below your name. Leave a blank line between paragraphs; leave empty to hide."
           />
         </div>
       </Panel>

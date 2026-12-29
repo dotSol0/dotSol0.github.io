@@ -77,32 +77,32 @@ export function Intro({
     <header className="intro wrap">
       <SiteNav site={site} sections={sections} />
 
-      <div className="intro__name">
-        {site.fullName && <p className="annotation intro__fullname">{site.fullName}</p>}
-        <h1 className="intro__nickname">{site.nickname || site.fullName}</h1>
-        {site.identity.length > 0 && (
-          <div className="intro__identity">
-            {site.identity.map((line, i) => (
-              <p key={i} className="annotation">
-                {line}
-              </p>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="stage-wrap">
-        {site.about.trim() && <AboutBox text={site.about} />}
-
-        <div className="stage">
+      <div className="intro__body">
         <AtmosphericForeground />
+
+        <div className="intro__lead">
+          <div className="intro__name">
+            {site.fullName && <p className="annotation intro__fullname">{site.fullName}</p>}
+            <h1 className="intro__nickname">{site.nickname || site.fullName}</h1>
+            {site.identity.length > 0 && (
+              <div className="intro__identity">
+                {site.identity.map((line, i) => (
+                  <p key={i} className="annotation">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            )}
+          </div>
+          {site.about.trim() && <AboutBox text={site.about} />}
+        </div>
+
         {featured && (
-          <>
+          <div className="stage">
             <div className="stage__sheet" aria-hidden="true" />
             <FeaturedCard section={featured.section} item={featured.item} label={site.featured.label} />
-          </>
+          </div>
         )}
-        </div>
       </div>
 
       {site.scrollHint && (
