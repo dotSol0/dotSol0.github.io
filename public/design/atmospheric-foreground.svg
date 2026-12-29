@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="820" height="300" viewBox="0 0 820 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Atmospheric foreground" clip-path="url(#clip0_0_14)">
+<path id="Drifting light" opacity="0.35" d="M0 227.113C196.8 298.086 172.2 17.0335 492 76.6506C811.8 136.268 738 170.335 820 0M0 255.502C229.6 298.086 196.8 22.7113 508.4 85.1673C820 147.623 770.8 176.012 820 5.45944" stroke-width="0.7" stroke="#DCDDF7"/>
+</g>
+<defs>
+<clipPath id="clip0_0_14">
+<rect width="820" height="300" fill="white"/>
+</clipPath>
+</defs>
+</svg>
