@@ -68,7 +68,7 @@ export const SECTION_KIND_INFO: Record<SectionKind, { label: string; description
   },
   inquiries: {
     label: "Contact links",
-    description: "The closing section: a large heading and a row of links.",
+    description: "The closing section: a row of links.",
     cardNoun: "link",
   },
   play: {

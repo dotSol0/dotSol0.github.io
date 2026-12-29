@@ -136,10 +136,9 @@ export function InquiryLink({ item }: { item: Item }) {
 
 export function InquiriesSection({ section, site }: { section: Section; site: Site }) {
   return (
-    <section id={section.id} className="inquiries wrap">
+    <section id={section.id} className="inquiries wrap" aria-label={section.title}>
       <hr className="inquiries__rule" />
       <div className="inquiries__contact">
-        <h2 className="inquiries__title">{section.title}</h2>
         <div className="inquiries__links">
           {listed(section).map((item) => (
             <InquiryLink key={item.id} item={item} />

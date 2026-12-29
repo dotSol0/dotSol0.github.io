@@ -626,15 +626,6 @@ ul {
   gap: 32px;
 }
 
-.inquiries__title {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: calc(clamp(70px, 8.33cqi, 120px) * var(--display-scale));
-  line-height: 1;
-  white-space: nowrap;
-}
-
 .inquiries__links {
   display: flex;
   flex-wrap: wrap;
