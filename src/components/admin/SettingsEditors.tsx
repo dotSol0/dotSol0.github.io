@@ -1,8 +1,8 @@
 "use client";
 
-import { DEFAULT_THEME, SECTION_KIND_INFO } from "@/lib/defaults";
+import { DEFAULT_FOREGROUND, DEFAULT_THEME, SECTION_KIND_INFO } from "@/lib/defaults";
 import { slugify } from "@/lib/format";
-import { RESERVED_SECTION_IDS, SECTION_KINDS, type Content, type Section, type Site, type Theme } from "@/lib/schema";
+import { RESERVED_SECTION_IDS, SECTION_KINDS, type Content, type Foreground, type Section, type Site, type Theme } from "@/lib/schema";
 import { FONT_SUGGESTIONS } from "@/lib/theme";
 import { EditorHeader } from "./ItemEditor";
 import { ColorInput, ImageInput, LinesInput, Panel, Select, Slider, TextArea, TextInput, Toggle } from "./fields";
@@ -63,7 +63,7 @@ export function SiteEditor({ doc, onChange }: { doc: Content; onChange: (patch: 
   );
 }
 
-/* ---------- Theme ---------- */
+/* ---------- Theme colors and presets ---------- */
 
 const COLOR_FIELDS: { key: keyof Theme["colors"]; label: string; hint: string }[] = [
   { key: "background", label: "Background", hint: "Behind everything" },
@@ -125,6 +125,76 @@ export const THEME_PRESETS: { name: string; theme: Theme }[] = [
   },
 ];
 
+/* ---------- Foreground layers ---------- */
+
+export function ForegroundEditor({
+  foreground = DEFAULT_FOREGROUND,
+  onChange,
+}: {
+  foreground?: Foreground;
+  onChange: (f: Foreground) => void;
+}) {
+  const { aurora, snow, line } = foreground;
+  const setAurora = (patch: Partial<Foreground["aurora"]>) => onChange({ ...foreground, aurora: { ...aurora, ...patch } });
+  const setSnow = (patch: Partial<Foreground["snow"]>) => onChange({ ...foreground, snow: { ...snow, ...patch } });
+  const setLine = (patch: Partial<Foreground["line"]>) => onChange({ ...foreground, line: { ...line, ...patch } });
+  // Layers have their own opacity slider, so their colors are solid.
+  const solid = (v: string) => v.slice(0, 7);
+
+  return (
+    <div className="editor">
+      <EditorHeader eyebrow="Theme" title="Foreground layers" />
+
+      <Panel title="Aurora">
+        <div className="grid">
+          <Toggle label="Show the aurora" checked={aurora.enabled} onChange={(enabled) => setAurora({ enabled })} />
+          <Toggle label="In front of the content" checked={aurora.inFront} onChange={(inFront) => setAurora({ inFront })} hint="Off keeps it behind text and cards." />
+          <Slider label="Opacity" value={aurora.opacity} onChange={(opacity) => setAurora({ opacity })} min={0} max={100} step={5} unit="%" />
+          <Slider label="Speed" value={aurora.speed} onChange={(speed) => setAurora({ speed })} min={0} max={4} step={0.1} unit="×" />
+          <Slider label="Height (of the window)" value={aurora.height} onChange={(height) => setAurora({ height })} min={20} max={150} step={5} unit="%" />
+        </div>
+        <div className="colors">
+          <ColorInput label="Top" hint="Where the light fades out" value={aurora.colorTop} onChange={(v) => setAurora({ colorTop: solid(v) })} solid />
+          <ColorInput label="Middle" value={aurora.colorMiddle} onChange={(v) => setAurora({ colorMiddle: solid(v) })} solid />
+          <ColorInput label="Bottom" hint="The bright lower edge" value={aurora.colorBottom} onChange={(v) => setAurora({ colorBottom: solid(v) })} solid />
+        </div>
+      </Panel>
+
+      <Panel title="Snowfall">
+        <div className="grid">
+          <Toggle label="Show the snowfall" checked={snow.enabled} onChange={(enabled) => setSnow({ enabled })} />
+          <Toggle label="In front of the content" checked={snow.inFront} onChange={(inFront) => setSnow({ inFront })} hint="Off keeps it behind text and cards." />
+          <Slider label="Opacity" value={snow.opacity} onChange={(opacity) => setSnow({ opacity })} min={0} max={100} step={5} unit="%" />
+          <Slider label="Speed" value={snow.speed} onChange={(speed) => setSnow({ speed })} min={0} max={4} step={0.1} unit="×" />
+          <Slider label="Amount" value={snow.amount} onChange={(amount) => setSnow({ amount })} min={0} max={600} step={10} unit=" flakes" />
+          <Slider label="Flake size" value={snow.size} onChange={(size) => setSnow({ size })} min={0.5} max={8} step={0.5} unit="px" />
+          <Slider label="Wind (left to right)" value={snow.wind} onChange={(wind) => setSnow({ wind })} min={-100} max={100} step={5} />
+        </div>
+        <div className="colors">
+          <ColorInput label="Snow color" value={snow.color} onChange={(v) => setSnow({ color: solid(v) })} solid />
+        </div>
+      </Panel>
+
+      <Panel title="Curved line">
+        <div className="grid">
+          <Toggle label="Show the line" checked={line.enabled} onChange={(enabled) => setLine({ enabled })} hint="Runs behind the featured card on desktop." />
+          <Slider label="Opacity" value={line.opacity} onChange={(opacity) => setLine({ opacity })} min={0} max={100} step={5} unit="%" />
+        </div>
+      </Panel>
+
+      <button
+        type="button"
+        className="btn btn--ghost"
+        onClick={() => confirm("Reset all foreground layers to their defaults?") && onChange(DEFAULT_FOREGROUND)}
+      >
+        Reset foreground layers
+      </button>
+    </div>
+  );
+}
+
+/* ---------- Theme ---------- */
+
 export function ThemeEditor({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) {
   const set = (patch: Partial<Theme>) => onChange({ ...theme, ...patch });
   const setColor = (key: keyof Theme["colors"], v: string) => set({ colors: { ...theme.colors, [key]: v } });
@@ -142,8 +212,13 @@ export function ThemeEditor({ theme, onChange }: { theme: Theme; onChange: (t: T
               type="button"
               className="preset"
               onClick={() => {
-                if (confirm(`Apply the "${p.name}" colors and fonts? Your background photos stay.`)) {
-                  onChange({ ...p.theme, backgroundImage: theme.backgroundImage, backgroundImageMobile: theme.backgroundImageMobile });
+                if (confirm(`Apply the "${p.name}" colors and fonts? Your background photos and foreground layers stay.`)) {
+                  onChange({
+                    ...p.theme,
+                    backgroundImage: theme.backgroundImage,
+                    backgroundImageMobile: theme.backgroundImageMobile,
+                    foreground: theme.foreground,
+                  });
                 }
               }}
             >
@@ -161,7 +236,7 @@ export function ThemeEditor({ theme, onChange }: { theme: Theme; onChange: (t: T
         <button
           type="button"
           className="btn btn--ghost"
-          onClick={() => confirm("Reset everything in the theme to the original design?") && onChange(DEFAULT_THEME)}
+          onClick={() => confirm("Reset everything in the theme, foreground layers included, to the original design?") && onChange(DEFAULT_THEME)}
         >
           Reset to the original design
         </button>

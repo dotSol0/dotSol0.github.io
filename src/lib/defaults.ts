@@ -1,5 +1,29 @@
 import { newId, slugify, uniqueSlug } from "./format";
-import type { Item, Section, SectionKind, Theme } from "./schema";
+import type { Foreground, Item, Section, SectionKind, Theme } from "./schema";
+
+export const DEFAULT_FOREGROUND: Foreground = {
+  aurora: {
+    enabled: true,
+    inFront: false,
+    opacity: 55,
+    speed: 1,
+    height: 85,
+    colorTop: "#8a5cf0",
+    colorMiddle: "#3fb8b0",
+    colorBottom: "#6ff0b4",
+  },
+  snow: {
+    enabled: true,
+    inFront: true,
+    opacity: 70,
+    speed: 1,
+    amount: 140,
+    size: 2.5,
+    wind: 15,
+    color: "#ffffff",
+  },
+  line: { enabled: true, opacity: 100 },
+};
 
 /** The "winter storm" look from the Figma design. */
 export const DEFAULT_THEME: Theme = {
@@ -28,6 +52,7 @@ export const DEFAULT_THEME: Theme = {
   radius: 3,
   tilt: 2,
   displayScale: 1,
+  foreground: DEFAULT_FOREGROUND,
 };
 
 export const SECTION_KIND_INFO: Record<SectionKind, { label: string; description: string; cardNoun: string }> = {

@@ -17,11 +17,12 @@ import type { Content, Item, Section, SectionKind } from "@/lib/schema";
 import { NewCardDialog, NewSectionDialog } from "./Creator";
 import { ItemEditor } from "./ItemEditor";
 import { DeviceSwitch, ScaledPreview, type Device } from "./Preview";
-import { SectionEditor, SiteEditor, ThemeEditor } from "./SettingsEditors";
+import { ForegroundEditor, SectionEditor, SiteEditor, ThemeEditor } from "./SettingsEditors";
 
 type Selection =
   | { type: "site" }
   | { type: "theme" }
+  | { type: "foreground" }
   | { type: "section"; index: number }
   | { type: "item"; index: number; itemId: string };
 
@@ -367,6 +368,9 @@ export function AdminApp({ initial }: { initial: Content }) {
             <button type="button" className="nav-item" aria-current={selection.type === "theme"} onClick={() => setSelection({ type: "theme" })}>
               Theme
             </button>
+            <button type="button" className="nav-item" aria-current={selection.type === "foreground"} onClick={() => setSelection({ type: "foreground" })}>
+              Foreground layers
+            </button>
           </div>
 
           <div className="sidebar__group">
@@ -446,6 +450,12 @@ export function AdminApp({ initial }: { initial: Content }) {
 
         <main className="main">
           {selection.type === "site" && <SiteEditor doc={doc} onChange={(patch) => setDoc((d) => ({ ...d, site: { ...d.site, ...patch } }))} />}
+          {selection.type === "foreground" && (
+            <ForegroundEditor
+              foreground={doc.theme.foreground}
+              onChange={(foreground) => setDoc((d) => ({ ...d, theme: { ...d.theme, foreground } }))}
+            />
+          )}
           {selection.type === "theme" && <ThemeEditor theme={doc.theme} onChange={(theme) => setDoc((d) => ({ ...d, theme }))} />}
           {selection.type === "section" && section && (
             <SectionEditor

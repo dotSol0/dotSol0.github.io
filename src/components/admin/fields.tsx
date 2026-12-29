@@ -166,8 +166,20 @@ export function Slider({
   );
 }
 
-/** #rrggbb or #rrggbbaa: a color picker plus an opacity slider. */
-export function ColorInput({ label, value, onChange, hint }: { label: string; value: string; onChange: (v: string) => void; hint?: string }) {
+/** #rrggbb or #rrggbbaa: a color picker plus an opacity slider, which `solid` leaves out. */
+export function ColorInput({
+  label,
+  value,
+  onChange,
+  hint,
+  solid,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  hint?: string;
+  solid?: boolean;
+}) {
   const rgb = value.slice(0, 7);
   const alpha = value.length === 9 ? parseInt(value.slice(7, 9), 16) : 255;
   const set = (nextRgb: string, nextAlpha: number) => {
@@ -192,15 +204,17 @@ export function ColorInput({ label, value, onChange, hint }: { label: string; va
             }}
             aria-label={`${label} hex`}
           />
-          <input
-            type="range"
-            min={0}
-            max={255}
-            value={alpha}
-            onChange={(e) => set(rgb, Number(e.target.value))}
-            aria-label={`${label} opacity`}
-            title={`Opacity ${Math.round((alpha / 255) * 100)}%`}
-          />
+          {!solid && (
+            <input
+              type="range"
+              min={0}
+              max={255}
+              value={alpha}
+              onChange={(e) => set(rgb, Number(e.target.value))}
+              aria-label={`${label} opacity`}
+              title={`Opacity ${Math.round((alpha / 255) * 100)}%`}
+            />
+          )}
         </span>
       </span>
     </div>

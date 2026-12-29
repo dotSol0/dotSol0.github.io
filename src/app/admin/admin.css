@@ -619,7 +619,7 @@ select.input {
   content: "";
   position: absolute;
   inset: 0;
-  background: inherit;
+  background-color: inherit;
 }
 
 .color__swatch input {

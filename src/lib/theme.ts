@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { DEFAULT_FOREGROUND } from "./defaults";
 import { withBase } from "./paths";
 import type { Theme } from "./schema";
 
@@ -13,6 +14,7 @@ function fontStack(name: string, fallback: string): string {
 /** The theme as CSS custom properties. Every site style reads these. */
 export function themeVars(theme: Theme): CSSProperties {
   const c = theme.colors;
+  const { line } = theme.foreground ?? DEFAULT_FOREGROUND;
   return {
     "--bg": c.background,
     "--text": c.text,
@@ -35,6 +37,7 @@ export function themeVars(theme: Theme): CSSProperties {
     "--radius": `${theme.radius}px`,
     "--tilt": `${theme.tilt}deg`,
     "--display-scale": String(theme.displayScale),
+    "--line-opacity": String(line.enabled ? line.opacity / 100 : 0),
   } as CSSProperties;
 }
 

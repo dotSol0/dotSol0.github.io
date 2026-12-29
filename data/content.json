@@ -12,24 +12,24 @@
     "about": "I'm Shashank Madhu. I'm a data scientist and backend engineer focused on human design. I weave domain knowledge and skills into database and schema design, data analysis, machine learning and computer vision, and graphic/UI design. My goal with all of my work is to design software for humanity using the new tools we have at our disposal.\n\nI'm currently a student at the University of Michigan and a backend developer at MaizeBus, the campus navigation app serving thousands of Ann Arbor students.",
     "featured": {
       "ref": "projects/i005",
-      "label": "Latest work"
+      "label": "Latest (MHacks 2026!)"
     },
     "metaTitle": "Shashank Madhu",
     "metaDescription": "Personal Website for Shashank Madhu"
   },
   "theme": {
     "colors": {
-      "background": "#1b1b25",
+      "background": "#30293d",
       "text": "#f7f6fc",
       "muted": "#c2bece",
       "border": "#ffffff30",
       "navSurface": "#24223070",
-      "cardSurface": "#29263599",
+      "cardSurface": "#54659699",
       "sheetSurface": "#aba1cf0d",
-      "chapterFrom": "#25232e99",
-      "chapterTo": "#6f657f22",
-      "tintEdge": "#11111bac",
-      "tintMiddle": "#3f2c606b",
+      "chapterFrom": "#665b9599",
+      "chapterTo": "#54659699",
+      "tintEdge": "#0a1f33ac",
+      "tintMiddle": "#28273a6b",
       "shadow": "#08071170"
     },
     "fonts": {
@@ -42,7 +42,33 @@
     "tintAngle": 71.4,
     "radius": 3,
     "tilt": 2,
-    "displayScale": 1
+    "displayScale": 1,
+    "foreground": {
+      "aurora": {
+        "enabled": true,
+        "inFront": false,
+        "opacity": 55,
+        "speed": 1,
+        "height": 85,
+        "colorTop": "#8a5cf0",
+        "colorMiddle": "#3fb8b0",
+        "colorBottom": "#6ff0b4"
+      },
+      "snow": {
+        "enabled": true,
+        "inFront": true,
+        "opacity": 70,
+        "speed": 1,
+        "amount": 140,
+        "size": 2.5,
+        "wind": 15,
+        "color": "#ffffff"
+      },
+      "line": {
+        "enabled": true,
+        "opacity": 100
+      }
+    }
   },
   "sections": [
     {
@@ -157,7 +183,7 @@
           "id": "i005",
           "slug": "hidden-rent",
           "title": "Hidden Rent",
-          "subtitle": "MHacks 2026",
+          "subtitle": "",
           "summary": "",
           "description": "",
           "image": "/uploads/my86rbx0-65ed0029ce8a.png",
@@ -179,7 +205,7 @@
           "id": "i007",
           "slug": "what-do-i-play-next",
           "title": "What Do I Play Next?",
-          "subtitle": "Music Recommendation Site",
+          "subtitle": "",
           "summary": "",
           "description": "",
           "image": "/uploads/my86w6dt-fb498f67bd06.png",
@@ -223,7 +249,7 @@
           "id": "i009",
           "slug": "look-at-the-road-sir",
           "title": "Look at the Road, Sir!",
-          "subtitle": "SpartaHack 2026",
+          "subtitle": "",
           "summary": "",
           "description": "",
           "image": "/uploads/my870kkp-223ee24784aa.png",
@@ -245,7 +271,7 @@
           "id": "i00a",
           "slug": "carbonscape",
           "title": "CarbonScape",
-          "subtitle": "MHacks 2025",
+          "subtitle": "",
           "summary": "",
           "description": "",
           "image": "/uploads/my8734rf-697e797bfa58.png",
@@ -267,7 +293,7 @@
           "id": "i00b",
           "slug": "auto-rejector",
           "title": "Auto-Rejector",
-          "subtitle": "EECS201 Personal Project Assignment",
+          "subtitle": "",
           "summary": "",
           "description": "",
           "image": "/design/auto-rejector.jpg",

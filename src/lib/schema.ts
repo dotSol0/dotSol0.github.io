@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DEFAULT_FOREGROUND } from "./defaults";
 
 /**
  * The whole site is one document: site settings, a theme, and an ordered list
@@ -102,6 +103,43 @@ export const sectionSchema = z.object({
   items: z.array(itemSchema).max(500),
 });
 
+const solidColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use #rrggbb");
+const percent = z.number().min(0).max(100);
+
+/** The decorative layers drawn over the background. Sizes are pixels; opacities are percentages. */
+export const foregroundSchema = z.object({
+  aurora: z.object({
+    enabled: z.boolean(),
+    /** Over the content instead of behind it. */
+    inFront: z.boolean(),
+    opacity: percent,
+    speed: z.number().min(0).max(4),
+    /** Percent of the window's height. */
+    height: z.number().min(20).max(150),
+    colorTop: solidColor,
+    colorMiddle: solidColor,
+    colorBottom: solidColor,
+  }),
+  snow: z.object({
+    enabled: z.boolean(),
+    inFront: z.boolean(),
+    opacity: percent,
+    speed: z.number().min(0).max(4),
+    /** Flakes on a desktop-sized screen; other sizes scale with their area. */
+    amount: z.number().min(0).max(600),
+    /** Radius of the nearest flakes. */
+    size: z.number().min(0.5).max(8),
+    /** Negative blows left, positive right. */
+    wind: z.number().min(-100).max(100),
+    color: solidColor,
+  }),
+  /** The curved line behind the featured card. */
+  line: z.object({
+    enabled: z.boolean(),
+    opacity: percent,
+  }),
+});
+
 export const themeSchema = z.object({
   colors: z.object({
     background: color,
@@ -130,6 +168,8 @@ export const themeSchema = z.object({
   tilt: z.number().min(0).max(12),
   /** Multiplies the big display type (name, section headings). */
   displayScale: z.number().min(0.5).max(1.5),
+  /** Content saved before these layers existed gets the defaults. */
+  foreground: foregroundSchema.default(DEFAULT_FOREGROUND),
 });
 
 export const siteSchema = z.object({
@@ -184,6 +224,7 @@ export type Link = z.infer<typeof linkSchema>;
 export type Item = z.infer<typeof itemSchema>;
 export type Section = z.infer<typeof sectionSchema>;
 export type SectionKind = Section["kind"];
+export type Foreground = z.infer<typeof foregroundSchema>;
 export type Theme = z.infer<typeof themeSchema>;
 export type Site = z.infer<typeof siteSchema>;
 export type Content = z.infer<typeof contentSchema>;

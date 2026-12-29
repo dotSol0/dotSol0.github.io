@@ -40,6 +40,7 @@ npm run dev
 - **New card** opens the component creator: pick a category, give the card a name, and start blank or from a copy of an existing card.
 - **+ Section** adds a new category with any of the four layouts.
 - **Theme** has three presets plus every color (with opacity), the three typefaces (any Google Fonts family), corner radius, tile tilt, tint angle, display size and background photos.
+- **Foreground layers** turns the aurora, snowfall and curved line on or off, and sets their opacity, speed, colors and more. Visitors who prefer reduced motion see them as stills.
 - The live preview renders the real site components at desktop (1440) or mobile (390) width.
 - Changes are drafts until you press **Save** (or ⌘S / Ctrl+S).
 
